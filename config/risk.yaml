@@ -1,0 +1,25 @@
+# Risk Management Configuration
+
+account:
+  name: "Apex 50k"
+  starting_balance: 50000
+  currency: "USD"
+
+risk:
+  max_risk_per_trade: 500
+  max_contracts: 10
+  fixed_contracts: 10
+  max_concurrent_positions: 1
+
+# Apex 50k prop firm rules (hard limits)
+prop_firm:
+  trailing_max_drawdown: 2500
+  daily_loss_limit: 1250
+  max_contracts: 10
+  auto_flatten_time: ""
+  auto_flatten_timezone: "US/Eastern"
+
+# Commission and slippage assumptions for backtesting
+costs:
+  commission_per_contract: 0.35
+  slippage_ticks: 1

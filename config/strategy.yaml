@@ -1,0 +1,108 @@
+# FVG Strategy Configuration (DOL -> MSS -> IFVG pipeline)
+
+strategy_mode: "blastoise"
+
+fvg:
+  # Candle 2 range must be >= this value in points
+  min_candle_range:
+    NQ: 40.0
+    MNQ: 40.0
+    MES: 10.0
+    ES: 10.0
+  # Minimum body ratio for candle 2 (90%+ body = strong conviction)
+  min_body_ratio: 0.90
+  # Whether to track FVG fill status
+  track_fills: true
+
+entry:
+  order_type: "limit"
+  # Enable/disable IFVG entries
+  allow_ifvg: true
+  # IFVG entry mode: "limit_edge", "limit_midpoint", "market_on_break"
+  ifvg_entry_mode: "limit_edge"
+  # Convert pending limit to market after N bars (0 = disabled)
+  market_fallback_after_bars: 3
+  # Block entries after this hour ET (0 = disabled)
+  last_entry_hour: 0
+  # FVG retest entries (bias-aligned, requires MSS)
+  allow_fvg_retest: true
+  fvg_retest_level: "edge"
+
+exit:
+  # Fixed stop-loss in points
+  sl_fixed_points:
+    NQ: 30.0
+    MNQ: 30.0
+    MES: 10.0
+    ES: 10.0
+  # Take-profit at DOL level
+  tp_mode: "dol_level"
+  # Minimum R:R ratio for DOL-based TP (filters targets too close to entry)
+  min_rr_ratio: 2.0
+  # Fallback R:R if no DOL target meets min_rr_ratio
+  fallback_rr_ratio: 3.0
+
+timeframe:
+  primary: "5m"
+  execution: "1m"
+  higher_tf: "4h"
+
+session:
+  # Flatten open trades N minutes before session close
+  flatten_before_close_minutes: 5
+  # NY trading session
+  trading_session:
+    start: "09:30"
+    end: "16:00"
+    timezone: "US/Eastern"
+  asia_session:
+    start: "18:00"
+    end: "03:00"
+    timezone: "US/Eastern"
+  london_session:
+    start: "03:00"
+    end: "09:30"
+    timezone: "US/Eastern"
+
+# MSS (Market Structure Shift) settings
+mss:
+  auto_mss_on_sweep_confirm: true
+  stale_mss_bars: 20
+  max_mss_resets: 3
+
+# DOL (Draw on Liquidity) sweep settings
+dol:
+  confirmation_bars: 1
+  sweep_timeout_bars: 20
+  include_swing_dol: true
+
+# Swing detection
+swing:
+  lookback: 2
+
+filters:
+  max_trades_per_day: 3
+  min_volume: 0
+  require_htf_bias: true
+
+instruments:
+  NQ:
+    tick_size: 0.25
+    tick_value: 5.00
+    point_value: 20.00
+    exchange: "CME"
+  MNQ:
+    tick_size: 0.25
+    tick_value: 0.50
+    point_value: 2.00
+    exchange: "CME"
+  MES:
+    tick_size: 0.25
+    tick_value: 1.25
+    point_value: 5.00
+    exchange: "CME"
+  ES:
+    tick_size: 0.25
+    tick_value: 12.50
+    point_value: 50.00
+    exchange: "CME"
